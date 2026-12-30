@@ -460,8 +460,8 @@ python ~/.claude/skills/paper2poster/scripts/generate_audio.py \
     <outdir>/assets/meta/narration.json --outdir <outdir>/assets/audio
 ```
 
-- **Backend = free Edge TTS by default** — Microsoft Edge online voices via the `edge-tts` package: no API key, no config file, just network. Default voice `en-US-AndrewNeural`; `narration.json` carries `"provider": "edge"`. Override per run with `--provider azure` (needs `~/.azure/speech.json` + `AZURE_API_KEY`) or `--voice <name>`. See `references/audio_narration.md`.
-- **Graceful skip:** if `edge-tts` isn't installed or the network is down, the script exits with a clear message and writes nothing — the poster's HTML/PDF still render, only the Listen buttons stay silent. Surface that message; don't fabricate audio.
+- **Backend = local offline CPU TTS (`auto`: Kokoro ONNX primary, Piper TTS fallback)** — zero closed-source cloud calls or API keys required. Default voice `am_michael` (Kokoro) / `en_US-lessac-medium` (Piper); `narration.json` carries `"provider": "auto"`. Override per run with `--provider kokoro|piper` or `--voice <name>`. Legacy `"provider": "edge"` in older `narration.json` files is automatically coerced to local `auto`. See `references/audio_narration.md`.
+- **Graceful skip:** if neither `kokoro-onnx` nor `piper-tts` (with ONNX voice models under `$LOCAL_TTS_MODELS_DIR`) is installed, the script exits with a clear message and writes nothing — the poster's HTML/PDF still render, only the Listen buttons stay silent. Surface that message; don't fabricate audio.
 - **Keep `PLAYLIST` in sync:** the template's `PLAYLIST` (and the per-section `data-section` ids) must match the clip ids in `<outdir>/assets/audio/`. The Listen buttons + Full Listen play `assets/audio/<id>.mp3` by id; an id with no file flashes the highlight and falls silent. So if you drop a section at render time (e.g. `dataset-benchmark`) or inject a custom one, keep `PLAYLIST` in sync with the audio files present. If `<outdir>/assets/audio/` is absent entirely, the buttons gracefully no-op and the poster still works visually.
 
 ### Step 5.9 — Pack the header logos to fill their zone (fit_logos.py)

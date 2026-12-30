@@ -419,7 +419,7 @@ def build_narration_json(sections_doc: dict[str, Any]) -> dict[str, Any]:
     return {
         "schema_version": NARRATION_SCHEMA_VERSION,
         "created_at": utc_now(),
-        "provider": "edge",  # free Edge TTS default; generate_audio.py honors it
+        "provider": "auto",  # local-first Kokoro/Piper default; generate_audio.py honors it
         "voice": None,
         "sections": narration_sections,
     }
